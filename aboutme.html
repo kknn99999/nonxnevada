@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เกี่ยวกับเรา</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* RESET & BASE STYLES */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+    
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* MODERN STICKY NAVIGATION */
+    .main-nav {
+      position: sticky;
+      top: 0;
+      background: rgba(17, 17, 17, 0.98);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-bottom: 2px solid #f04e30;
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo i {
+      color: #f04e30;
+      margin-right: 8px;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+    
+    .nav-links li {
+      position: relative;
+    }
+    
+    .nav-links li a {
+      color: #fff;
+      font-weight: 600;
+      padding: 20px 18px;
+      display: block;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-links li a:hover {
+      color: #f04e30;
+      background-color: rgba(240, 78, 48, 0.1);
+    }
+    
+    .nav-links li a.active {
+      color: #fff;
+      background-color: #f04e30;
+    }
+    
+    .nav-links li a.active:hover {
+      background-color: #d94427;
+    }
+    
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(135deg, #f04e30 0%, #111 100%);
+      height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+    
+    .hero-content h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      animation: fadeInDown 1s ease;
+    }
+    
+    .hero-content p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      animation: fadeInUp 1s ease;
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* MAIN CONTENT */
+    .site-section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .section-header h2 {
+      font-size: 2.5rem;
+      color: #111;
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-header h2:after {
+      content: '';
+      position: absolute;
+      width: 70px;
+      height: 3px;
+      background-color: #f04e30;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    
+    .section-header p {
+      color: #666;
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    /* ABOUT ME CONTENT */
+    .about-content {
+      max-width: 900px;
+      margin: 0 auto 60px;
+      text-align: center;
+    }
+    
+    .about-content h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #111;
+    }
+    
+    .about-content p {
+      margin-bottom: 20px;
+      color: #555;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+    
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 30px;
+    }
+    
+    .skill-tag {
+      background-color: #f1f1f1;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #333;
+      transition: all 0.3s ease;
+    }
+    
+    .skill-tag:hover {
+      background-color: #f04e30;
+      color: white;
+      transform: translateY(-3px);
+    }
+    
+    /* CONTACT INFO SECTION */
+    .contact-info-section {
+      background-color: #f8f8f8;
+      padding: 60px;
+      border-radius: 10px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .contact-info-section h3 {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      color: #111;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f04e30;
+    }
+    
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 25px;
+    }
+    
+    .contact-info-item i {
+      color: #f04e30;
+      font-size: 1.2rem;
+      margin-right: 15px;
+      margin-top: 5px;
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background-color: #f1f1f1;
+      border-radius: 50%;
+      color: #333;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    
+    .social-link:hover {
+      background-color: #f04e30;
+      color: white;
+      transform: translateY(-5px);
+    }
+    
+    /* VALUES SECTION */
+    .values-section {
+      margin-top: 80px;
+    }
+    
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .value-card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    
+    .value-card:hover {
+      transform: translateY(-10px);
+    }
+    
+    .value-card i {
+      font-size: 2.5rem;
+      color: #f04e30;
+      margin-bottom: 20px;
+    }
+    
+    .value-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #111;
+    }
+    
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: #fff;
+      padding: 40px 0 20px;
+      text-align: center;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .footer-links a {
+      color: #bbb;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-links a:hover {
+      color: #f04e30;
+    }
+    
+    .copyright {
+      color: #888;
+      font-size: 0.9rem;
+      padding-top: 20px;
+      border-top: 1px solid #333;
+    }
+    
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 992px) {
+      .hero-content h1 {
+        font-size: 3rem;
+      }
+      
+      .contact-info-section {
+        padding: 40px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        padding: 15px;
+      }
+      
+      .logo {
+        margin-bottom: 15px;
+      }
+      
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .nav-links li a {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+      }
+      
+      .hero {
+        height: 40vh;
+      }
+      
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-content p {
+        font-size: 1.2rem;
+      }
+      
+      .section-header h2 {
+        font-size: 2rem;
+      }
+      
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .nav-links {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .nav-links li {
+        width: 100%;
+        text-align: center;
+      }
+      
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      
+      .site-section {
+        padding: 50px 15px;
+      }
+      
+      .contact-info-section {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MODERN STICKY NAVIGATION -->
+<nav class="main-nav">
+  <div class="nav-container">
+    <div class="logo">
+      <i class="fas fa-code"></i> Nonnevada
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">หน้าแรก</a></li>
+      <li><a href="matches.html">เกมการแข่งขัน</a></li>
+      <li><a href="players.html">ผู้เล่น</a></li>
+      <li><a href="blog.html">ข่าวสาร</a></li>
+      <li><a href="contact.html">ช่องทางการติดต่อ</a></li>
+      <li><a href="aboutme.html" class="active">เกี่ยวกับเรา</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>เกี่ยวกับเรา</h1>
+   
+  </div>
+</div>
+
+
+  
+  <div class="about-content">
+    <h3>สวัสดีครับผม Nonnevada </h3>
+    <p>สวัสดีครับ ผมชื่อก้องภพ หมอนอิง ชื่อเล่นนนท์ อายุ 19 อยู่มหาวิทยาลัยนเรศวร คณะวิทยาศาสตร์ สาขาเทคโนโลยีสารสนเทศ</p>
+    <p>ผมชื่นชอบการดูบาสตั้งเเต่มัธยมต้น ทีมเเรกที่เชียร์คือ บอสตัน เซลติกส์ เพราะเกมรุกที่ดุดันบุกมันเเละเร็วกับการยิงสามเเต้มที่เเม่นยำ</p>
+    <p>ผู้เล่น NBA ที่ผมชอบมี 2 คนครับคือ Shaedon Sharpe , Jayson Tatum</p>
+  
+  
+  <!-- VALUES SECTION -->
+  <div class="section-header values-section">
+    <h2>ทีมบาส NBA ที่ผมชอบคือ Boston Celtics</h2>
+    
+<!-- CONTACT INFO -->
+  <div class="contact-info-section">
+    <h3>ข้อมูลติดต่อ</h3>
+    
+    <div class="contact-info-item">
+      <i class="fas fa-envelope"></i>
+      <div>
+        <h4>อีเมล</h4>
+        <p><a href="mailto:nonxz@example.com">kongpobm67@nu.ac.th</a></p>
+      </div>
+    </div>
+    
+    <div class="contact-info-item">
+      <i class="fas fa-phone"></i>
+      <div>
+        <h4>โทรศัพท์</h4>
+        <p>+66 082-788-0991</p>
+      </div>
+    </div>
+    
+    <div class="contact-info-item">
+      <i class="fas fa-map-marker-alt"></i>
+      <div>
+        <h4>ที่อยู่</h4>
+        <p>หมู่ที่ 9 ถนน พิษณุโลก-นครสวรรค์ ตำบล ท่าโพธิ์ อำเภอเมืองพิษณุโลก พิษณุโลก 65000</p>
+      </div>
+    </div>
+    
+    <h3 style="margin-top: 40px;">ติดตามเรา</h3>
+    <div class="social-links">
+      <a href="https://instagram.com/nonxlovecat" target="_blank" class="social-link">
+        <i class="fab fa-instagram"></i>
+      </a>
+      
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">
+      <i class="fas fa-code"></i> Nonnevada
+    </div>
+    
+    <div class="footer-links">
+      <a href="index.html">หน้าแรก</a>
+      <a href="matches.html">เกมการแข่งขัน</a>
+      <a href="players.html">ผู้เล่น</a>
+      <a href="blog.html">ข่าวสาร</a>
+      <a href="contact.html">ติดต่อเรา</a>
+      <a href="aboutme.html">เกี่ยวกับเรา</a>
+    </div>
+    
+    <div class="copyright">
+      <p>&copy; 2026 Nonnevada. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
